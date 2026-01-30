@@ -10,7 +10,7 @@ export function ProtectedRoute({ children, adminOnly = false }) {
   useEffect(() => {
     const fetchUser = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/auth/getUser", { withCredentials: true });
+        const res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/auth/getUser`, { withCredentials: true });
         setUser(res.data.user);
       } catch (err) {
         setUser(null);

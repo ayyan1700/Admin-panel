@@ -20,16 +20,18 @@ function SuperAdmin() {
   });
   const [editingProductId, setEditingProductId] = useState(null);
 
-  const [userForm, setUserForm] = useState({
-    name: "",
-    email: "",
-    password: "",
-    role: "user",
-  });
+const [userForm, setUserForm] = useState({
+  name: "",
+  email: "",
+  password: "",
+  age: "",
+  gender: "",
+});
+
   const [editingUserId, setEditingUserId] = useState(null);
 
   const axiosInstance = axios.create({
-    baseURL: "http://localhost:5000",
+    baseURL: import.meta.env.VITE_BACKEND_URL,
     withCredentials: true,
   });
 
@@ -64,29 +66,44 @@ function SuperAdmin() {
     }));
   };
 
-  const handleProductSubmit = async (e) => {
-    e.preventDefault();
-    try {
-      if (editingProductId) {
-        await updateProduct({ id: editingProductId, ...productForm }).unwrap();
-        setEditingProductId(null);
-      } else {
-        await addProduct(productForm).unwrap();
-      }
-      setProductForm({
-        name: "",
-        description: "",
-        price: "",
-        category: "",
-        imageUrl: "",
-        inStock: true,
-      });
-      refetchProducts();
-    } catch (err) {
-      console.error("Product action failed:", err);
-      alert("Product action failed");
+
+  
+const handleProductSubmit = async (e) => {
+  e.preventDefault();
+  try {
+    // Prepare data correctly
+    const payload = {
+      ...productForm,
+      price: Number(productForm.price), // convert to number
+      category: productForm.category || "General",
+      description: productForm.description || "No description provided", // ensure min length
+      imageUrl: productForm.imageUrl || "https://via.placeholder.com/150",
+    };
+
+    if (editingProductId) {
+      await updateProduct({ id: editingProductId, ...payload }).unwrap();
+      setEditingProductId(null);
+    } else {
+      await addProduct(payload).unwrap();
     }
-  };
+
+    // reset form
+    setProductForm({
+      name: "",
+      description: "",
+      price: "",
+      category: "",
+      imageUrl: "",
+      inStock: true,
+    });
+
+    refetchProducts();
+  } catch (err) {
+    console.error("Product action failed:", err);
+    alert("Product action failed: " + err?.data?.message || err.message);
+  }
+};
+
 
   const handleProductEdit = (product) => {
     setProductForm({ ...product });
@@ -119,7 +136,7 @@ function SuperAdmin() {
       } else {
         await axiosInstance.post("/auth/admin/users", userForm);
       }
-      setUserForm({ name: "", email: "", password: "", role: "user" });
+      setUserForm({ name: "", email: "", password: "", age: "", gender: "" });
       fetchUsers();
     } catch (err) {
       console.error("User action failed:", err);
@@ -128,9 +145,15 @@ function SuperAdmin() {
   };
 
   const handleUserEdit = (user) => {
-    setUserForm({ name: user.name, email: user.email, role: user.role });
+    setUserForm({
+      name: user.name,
+      email: user.email,
+      age: user.age,
+      gender: user.gender,
+    });
     setEditingUserId(user._id);
   };
+
 
   const handleUserDelete = async (id) => {
     if (!window.confirm("Are you sure?")) return;
@@ -176,9 +199,26 @@ function SuperAdmin() {
           <input name="name" placeholder="Name" value={userForm.name} onChange={handleUserChange} className="border p-2 rounded" required />
           <input name="email" placeholder="Email" value={userForm.email} onChange={handleUserChange} className="border p-2 rounded" required />
           {!editingUserId && <input name="password" placeholder="Password" type="password" value={userForm.password} onChange={handleUserChange} className="border p-2 rounded" required />}
-          <select name="role" value={userForm.role} onChange={handleUserChange} className="border p-2 rounded">
-            <option value="user">User</option>
-            <option value="superadmin">Super Admin</option>
+          <input
+            name="age"
+            type="number"
+            placeholder="Age"
+            value={userForm.age}
+            onChange={handleUserChange}
+            className="border p-2 rounded"
+            required
+          />
+          <select
+            name="gender"
+            value={userForm.gender}
+            onChange={handleUserChange}
+            className="border p-2 rounded"
+            required
+          >
+            <option value="">Select Gender</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
           </select>
           <button type="submit" className="bg-green-500 text-white p-2 rounded">{editingUserId ? "Update" : "Add"} User</button>
         </form>

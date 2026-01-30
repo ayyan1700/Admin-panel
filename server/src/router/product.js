@@ -75,8 +75,8 @@ productRouter.patch("/updateProduct/:id", AuthMiddleware, async (req, res) => {
     const data = req.body;
 
     const product = await Product.findByIdAndUpdate(id, data, {
-      new: true,           // return updated product
-      runValidators: true, // validate schema on update
+      new: true,          
+      runValidators: true, 
     });
 
     if (!product) return res.status(404).send({ message: "Product not found" });

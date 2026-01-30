@@ -15,7 +15,7 @@ const handleAdminLogin = async (e) => {
   setLoading(true);
   try {
     const res = await axios.post(
-      "http://localhost:5000/auth/admin/login",
+      `${import.meta.env.VITE_BACKEND_URL}/auth/admin/login`,
       { email, password },
       { withCredentials: true }
     );
@@ -95,7 +95,7 @@ export function Header() {
   useEffect(() => {
     const fetchUser = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/auth/getUser', {
+        const res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/auth/getUser`, {
           withCredentials: true,
         });
         setUser(res.data.user);
@@ -108,7 +108,7 @@ export function Header() {
 
   const handleLogout = async () => {
     try {
-      await axios.post('http://localhost:5000/auth/logout', {}, { withCredentials: true });
+      await axios.post(`${import.meta.env.VITE_BACKEND_URL}/auth/logout`, {}, { withCredentials: true });
       setUser(null);
       navigate('/login');
     } catch (err) {

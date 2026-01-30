@@ -1,6 +1,7 @@
 const express = require("express");
 const { User } = require("../model/auth");
 const bcrypt = require("bcrypt");
+const validator = require("validator");
 const { validateLogin, validateSignup } = require("../lib/utils");
 const { AuthMiddleware } = require("../middleware/auth");
 
@@ -132,24 +133,43 @@ authRouter.get("/admin/users", AuthMiddleware, async (req, res) => {
   }
 });
 
-// Add a new user
+
+
 authRouter.post("/admin/users", AuthMiddleware, async (req, res) => {
   try {
-    if (!req.user || req.user.email !== "superadmin@bazaar.com") {
+    if (req.user.email !== "superadmin@bazaar.com") {
       return res.status(403).json({ message: "Not authorized" });
     }
-    const { name, email, password, role } = req.body;
-    const existingUser = await User.findOne({ email });
-    if (existingUser) return res.status(400).json({ message: "User already exists" });
+
+    const { name, email, password, age, gender } = req.body;
+
+    if (!password) {
+      return res.status(400).json({ message: "Password required" });
+    }
+
+    if (!validator.isStrongPassword(password)) {
+      return res.status(400).json({ message: "Weak password" });
+    }
 
     const hashPassword = await bcrypt.hash(password, 10);
-    const newUser = new User({ name, email, password: hashPassword, role: role || "user" });
+
+    const newUser = new User({
+      name,
+      email,
+      password: hashPassword,
+      age,
+      gender: "other"
+    });
+
     await newUser.save();
+
     res.status(201).json({ user: newUser });
   } catch (err) {
-    res.status(500).json({ message: "Error adding user", error: err.message });
+    console.error("ADD USER ERROR:", err);
+    res.status(500).json({ message: err.message });
   }
 });
+
 
 // Update user
 authRouter.patch("/admin/users/:id", AuthMiddleware, async (req, res) => {

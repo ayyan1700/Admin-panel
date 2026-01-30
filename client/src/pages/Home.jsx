@@ -13,7 +13,7 @@ export default function Home() {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-     const res = await axios.get('http://localhost:5000/products/getAllProducts', {
+     const res = await axios.get(`${import.meta.env.VITE_BACKEND_URL}/products/getAllProducts`, {
   withCredentials: true
 });
 

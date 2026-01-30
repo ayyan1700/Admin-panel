@@ -1,22 +1,22 @@
 const mongoose = require('mongoose');
 
-const {Schema} = mongoose;
+const { Schema } = mongoose;
 const validator = require('validator');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 
 
 const userSchema = new Schema({
-  name:{
+    name: {
         type: String,
         required: true,
         minLength: 3,
         maxLength: 50,
         trim: true,
-        lowercase: true 
+        lowercase: true
     },
 
-    
+
     email: {
         type: String,
         required: true,
@@ -26,15 +26,15 @@ const userSchema = new Schema({
 
 
 
-        validate(value){        
-           if(!validator.isEmail(value)){
-            throw new Error("Invalid Email Address")
-           }
+        validate(value) {
+            if (!validator.isEmail(value)) {
+                throw new Error("Invalid Email Address")
+            }
         }
-     
+
     },
 
-    password:{
+    password: {
         type: String,
         required: true,
 
@@ -45,13 +45,13 @@ const userSchema = new Schema({
         // 1 Number
         // 1 special character
 
-        validate(value){
-            if(!validator.isStrongPassword(value)){
+        validate(value) {
+            if (!validator.isStrongPassword(value)) {
                 throw new Error("Password is not strong enough")
             }
         }
 
-        
+
     },
 
     gender: {
@@ -59,10 +59,11 @@ const userSchema = new Schema({
         required: true,
         lowercase: true,
 
-        validate(value){
-            if(!['male', 'female', 'other'].includes(value)){
+        validate(value) {
+            if (!['male', 'female', 'other'].includes(value)) {
                 throw new Error("Gender must be male, female or other")
-        }}
+            }
+        }
     },
 
     age: {
@@ -71,27 +72,32 @@ const userSchema = new Schema({
         min: 18,
         max: 50,
     },
+    role: {
+        type: String,
+        enum: ["user", "admin", "superadmin"],
+        default: "user"
+    },
 
     about: {
         type: String,
         trim: true,
         lowercase: true,
-        default : "This is About field !"
+        default: "This is About field !"
     },
 
-    skills : {
-        type : [String]
+    skills: {
+        type: [String]
 
     },
 
-    photoUrl : {
+    photoUrl: {
         type: String,
         default: "https://www.example.com/default-photo.jpg",
 
-        
 
-        validate(value){
-            if(!validator.isURL(value)){
+
+        validate(value) {
+            if (!validator.isURL(value)) {
                 throw new Error("Invalid URL for photo")
             }
         }
@@ -103,9 +109,9 @@ const userSchema = new Schema({
     timestamps: true
 })
 
-userSchema.methods.getJwt = async function(){
+userSchema.methods.getJwt = async function () {
     const user = this;
-    const token = await jwt.sign({id: user._id}, process.env.SECRET_KEY, {
+    const token = await jwt.sign({ id: user._id }, process.env.SECRET_KEY, {
         expiresIn: '7d'
     });
 
@@ -113,7 +119,7 @@ userSchema.methods.getJwt = async function(){
 }
 
 
-userSchema.methods.validatePassword = async function(password){
+userSchema.methods.validatePassword = async function (password) {
     const user = this;
     const isPasswordMatch = await bcrypt.compare(password, user.password);
     return isPasswordMatch;
