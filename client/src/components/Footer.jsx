@@ -1,52 +1,111 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { 
+  Instagram, 
+  Facebook, 
+  Twitter, 
+  Mail, 
+  ArrowRight,
+  MapPin,
+  Phone
+} from 'lucide-react'; // npm install lucide-react
 
 export function Footer() {
   return (
-    <footer className="bg-[var(--color-neutral-900)] text-[var(--color-neutral-200)] py-12 border-t border-[var(--color-neutral-200)]/10">
-      <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
-        <div>
-          <h2 className="text-2xl font-bold font-display text-[var(--color-neutral-50)] mb-4">BAZAAR</h2>
-          <p className="text-sm opacity-80 leading-relaxed">
-            Connecting you with the finest artisanal goods from across Pakistan. Heritage meets modernity.
+    <footer className="bg-slate-950 text-slate-300 py-16 border-t border-white/5">
+      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        
+        {/* Brand Column */}
+        <div className="space-y-6">
+          <Link to="/" className="inline-block">
+            <h2 className="text-3xl font-black tracking-tighter text-white italic">
+              BAZAAR<span className="text-indigo-500 not-italic">.</span>
+            </h2>
+          </Link>
+          <p className="text-sm leading-relaxed text-slate-400 max-w-xs">
+            Connecting you with the finest artisanal goods from across Pakistan. 
+            We preserve heritage by bringing centuries-old craftsmanship into the modern home.
           </p>
+          <div className="flex gap-4">
+            <a href="#" className="p-2 bg-white/5 rounded-lg hover:bg-indigo-500 hover:text-white transition-all">
+              <Instagram size={18} />
+            </a>
+            <a href="#" className="p-2 bg-white/5 rounded-lg hover:bg-indigo-500 hover:text-white transition-all">
+              <Facebook size={18} />
+            </a>
+            <a href="#" className="p-2 bg-white/5 rounded-lg hover:bg-indigo-500 hover:text-white transition-all">
+              <Twitter size={18} />
+            </a>
+          </div>
         </div>
         
+        {/* Shop Column */}
         <div>
-          <h3 className="font-bold text-[var(--color-accent)] mb-4">Shop</h3>
-          <ul className="space-y-2 text-sm">
-            <li><Link to="/products?category=apparel" className="hover:text-white transition-colors">Apparel</Link></li>
-            <li><Link to="/products?category=home" className="hover:text-white transition-colors">Home Decor</Link></li>
-            <li><Link to="/products?category=crafts" className="hover:text-white transition-colors">Handicrafts</Link></li>
+          <h3 className="text-white font-bold text-sm uppercase tracking-[0.2em] mb-6">Collection</h3>
+          <ul className="space-y-4 text-sm font-medium">
+            <li>
+              <Link to="/products?category=apparel" className="hover:text-indigo-400 hover:pl-1 transition-all flex items-center gap-2">
+                Apparel
+              </Link>
+            </li>
+            <li>
+              <Link to="/products?category=home" className="hover:text-indigo-400 hover:pl-1 transition-all flex items-center gap-2">
+                Home Decor
+              </Link>
+            </li>
+            <li>
+              <Link to="/products?category=crafts" className="hover:text-indigo-400 hover:pl-1 transition-all flex items-center gap-2">
+                Handicrafts
+              </Link>
+            </li>
           </ul>
         </div>
 
+        {/* Support Column */}
         <div>
-           <h3 className="font-bold text-[var(--color-accent)] mb-4">Support</h3>
-           <ul className="space-y-2 text-sm">
-            <li><Link to="/faq" className="hover:text-white transition-colors">FAQ</Link></li>
-            <li><Link to="/shipping" className="hover:text-white transition-colors">Shipping & Returns</Link></li>
-            <li><Link to="/contact" className="hover:text-white transition-colors">Contact Us</Link></li>
-           </ul>
+          <h3 className="text-white font-bold text-sm uppercase tracking-[0.2em] mb-6">Client Service</h3>
+          <ul className="space-y-4 text-sm font-medium">
+            <li><Link to="/faq" className="hover:text-indigo-400 transition-colors">Track Order</Link></li>
+            <li><Link to="/shipping" className="hover:text-indigo-400 transition-colors">Shipping & Returns</Link></li>
+            <li><Link to="/contact" className="hover:text-indigo-400 transition-colors">Contact Support</Link></li>
+            <li className="flex items-center gap-2 text-slate-500 pt-2 border-t border-white/5">
+              <MapPin size={14} /> <span>Karachi, Pakistan</span>
+            </li>
+          </ul>
         </div>
 
-        <div>
-             <h3 className="font-bold text-[var(--color-accent)] mb-4">Newsletter</h3>
-             <p className="text-sm mb-4 opacity-80">Subscribe to receive updates on new collections.</p>
-             <div className="flex gap-2">
-                 <input 
-                    type="email" 
-                    placeholder="Your email" 
-                    className="flex-1 bg-white/5 border border-white/10 rounded px-3 py-2 text-sm outline-none focus:border-[var(--color-accent)]"
-                 />
-                 <button className="bg-[var(--color-accent)] text-[var(--color-accent-foreground)] px-4 py-2 rounded text-sm font-bold hover:brightness-110">
-                    Join
-                 </button>
-             </div>
+        {/* Newsletter Column */}
+        <div className="bg-white/5 p-6 rounded-3xl border border-white/5">
+          <h3 className="text-white font-bold text-sm uppercase tracking-[0.2em] mb-3 flex items-center gap-2">
+            <Mail size={16} className="text-indigo-500" /> Newsletter
+          </h3>
+          <p className="text-xs mb-6 text-slate-400 leading-relaxed">
+            Be the first to know about new collection drops and artisan stories.
+          </p>
+          <div className="relative group">
+            <input 
+              type="email" 
+              placeholder="Email address" 
+              className="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-3 text-sm outline-none focus:border-indigo-500 transition-all placeholder:text-slate-600"
+            />
+            <button className="absolute right-2 top-1.5 bottom-1.5 bg-indigo-600 text-white px-4 rounded-lg text-xs font-bold hover:bg-indigo-500 transition-all flex items-center gap-1">
+              Join <ArrowRight size={14} />
+            </button>
+          </div>
+          <p className="text-[10px] mt-4 text-slate-500">
+            By subscribing, you agree to our Privacy Policy.
+          </p>
         </div>
       </div>
-      <div className="container mx-auto px-4 mt-8 pt-8 border-t border-white/10 text-center text-xs opacity-50">
-        &copy; {new Date().getFullYear()} Bazaar. All rights reserved.
+
+      {/* Bottom Bar */}
+      <div className="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-[11px] font-bold uppercase tracking-widest text-slate-500">
+        <p>&copy; {new Date().getFullYear()} Bazaar Global. All rights reserved.</p>
+        <div className="flex gap-8">
+          <a href="#" className="hover:text-white transition-colors">Privacy</a>
+          <a href="#" className="hover:text-white transition-colors">Terms</a>
+          <a href="#" className="hover:text-white transition-colors">Cookies</a>
+        </div>
       </div>
     </footer>
   );
